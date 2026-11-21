@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import DarkPageShell from '@/components/layout/DarkPageShell';
@@ -62,7 +61,6 @@ function DemoCard({ demo }) {
 export default function DemoPortal() {
     return (
         <>
-            <Head title="Demo Portal — AsuraTECH Solutions" />
             <DarkPageShell
                 width="max-w-6xl"
                 eyebrow="Demo Portal"

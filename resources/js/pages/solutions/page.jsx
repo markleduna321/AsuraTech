@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Head } from '@inertiajs/react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import SiteFooter from '@/components/layout/SiteFooter';
 import {
@@ -89,16 +88,6 @@ function SolutionsPage({ group }) {
 
     return (
         <div data-theme="plum" className="bg-black text-mist">
-            <Head>
-                <title>{solutionGroup?.metaTitle ?? 'Solutions | AsuraTECH Solutions'}</title>
-                <meta
-                    name="description"
-                    content={
-                        solutionGroup?.metaDescription ??
-                        'This solution group is not available. Explore AsuraTECH Solutions to find a service that fits your workflow.'
-                    }
-                />
-            </Head>
 
             {solutionGroup ? (
                 <>

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import DarkPageShell, { DocSection } from '@/components/layout/DarkPageShell';
 import { CONTACT } from '@/features/site/siteConfig';
@@ -8,7 +8,6 @@ import { CONTACT } from '@/features/site/siteConfig';
 export default function Terms() {
     return (
         <>
-            <Head title="Terms of Use — AsuraTECH Solutions" />
             <DarkPageShell
                 eyebrow="Legal"
                 title="Terms of Use"

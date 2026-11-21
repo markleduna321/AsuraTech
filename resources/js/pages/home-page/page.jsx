@@ -1,5 +1,4 @@
 import React from 'react';
-import { Head } from '@inertiajs/react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import Hero from './_sections/Hero';
 import ChoosePath from './_sections/ChoosePath';
@@ -15,7 +14,6 @@ import StickyCta from './_sections/final-cta/StickyCta';
 export default function Home(props) {
 	return (
 		<>
-			<Head title="asuraTECH Solutions — Web Development & Business Automation" />
 
 			{/* Home palette "Plum & Mist": scopes the "plum" tokens in app.css to the home page only */}
 			<div data-theme="plum">

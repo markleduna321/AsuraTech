@@ -1,5 +1,5 @@
 import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight, ArrowUpRight, FolderGit2, User } from 'lucide-react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -42,13 +42,6 @@ export default function About() {
         // "Plum & Mist" scope (same as home): remaps --bg/--cyan/--navy tokens to the plum palette.
         // Band order: hero black → story mauve → team black → principles mauve → proof black → products plum-900 → FinalCta.
         <div data-theme="plum" className="bg-black text-mist">
-            <Head>
-                <title>About Us | AsuraTECH Solutions</title>
-                <meta
-                    name="description"
-                    content="AsuraTECH Solutions builds connected systems for growing businesses: lead generation, automation, operations and hosting from one team."
-                />
-            </Head>
 
             {/* ============================================================
                 1. HERO (Black band)

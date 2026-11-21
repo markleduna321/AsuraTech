@@ -1,0 +1,30 @@
+### Phase 1: SEO and search visibility implementation
+
+- **Timestamp:** 2026-11-21 22:38 +08:00
+- **Mode:** Edit access yes · Terminal no
+- **Persona(s) Active:** 📝 Dev-Logger
+- **Files Modified/Created:**
+  - `.env.example` — Documented SEO-related environment configuration.
+  - `README.md` — Added deployment steps for the SEO and SSR setup.
+  - `.gitignore` — Added the relevant SSR/build artifact exclusion.
+  - `app/Http/Middleware/HandleInertiaRequests.php` — Integrated per-request SEO metadata with Inertia.
+  - `app/Services/SeoService.php` — Added the per-path SEO metadata allowlist/service.
+  - `config/seo.php` — Defined SEO configuration and path metadata.
+  - `resources/views/app.blade.php` — Added initial metadata and a crawlable fallback.
+  - `resources/js/app.jsx` — Wired the client entry and SEO behavior.
+  - `resources/js/appTitle.js` — Added shared page-title handling.
+  - `resources/js/ssr.jsx` — Added the Inertia SSR entry.
+  - `resources/js/store/index.js` — Configured a per-request Redux store for SSR.
+  - `resources/js/components/layout/LandingLayout.jsx` — Integrated SEO metadata/head synchronization in the shared public layout.
+  - `resources/js/components/layout/Seo.jsx` — Added React SEO tags and head synchronization.
+  - `vite.config.js` — Configured SSR and client build entries.
+  - `package.json` — Added the SSR-related package scripts.
+  - `public/images/asuratech-social.png` — Added the branded 1200×630 social preview image.
+  - `public/robots.txt` — Added crawler directives.
+  - `public/sitemap.xml` — Added the public sitemap.
+  - `public/llms.txt` — Added the public LLM discovery file.
+  - `tests/Feature/PublicPagesTest.php` — Added public-page SEO coverage.
+- **Issues Encountered:** `npm run build` emitted the existing Browserslist database age warning and warnings for three chunks exceeding 500 KB. QA also identified operational follow-ups: production SSR availability and service deployment, sitemap host alignment if the canonical hostname changes, Search Console submission, and social-preview cache refresh. No production credentials are available in this local task.
+- **Resolution:** The build completed successfully despite its non-blocking warnings; no implementation failures were reported. Production deployment, production URL verification, sitemap submission, and social-preview cache refresh remain operational follow-ups.
+- **QA Checklist Result:** ✅ PASS. `npm run build` succeeded; `php artisan test` passed (34 tests, 244 assertions); Pint `--test` passed. Manual SSR raw HTML verification passed on all 11 public routes; browser navigation updated metadata and back navigation restored it without duplicate tags or console errors. The SSR fallback was tested with the service off, and the locally built SSR process passed. No QA failures or fixes on earlier QA runs were reported. Production SSR/service availability, canonical-host sitemap alignment when applicable, Search Console submission, and social-preview cache refresh are operational follow-ups, not implementation failures.
+- **Next Steps:** Operational follow-up only: deploy the SSR bundle/service, verify production URLs, submit the sitemap, and refresh social-preview caches. No further implementation phase is planned, awaiting your approval.

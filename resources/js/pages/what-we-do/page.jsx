@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Head } from '@inertiajs/react';
 import {
     ArrowRight,
     ArrowUpRight,
@@ -184,13 +183,6 @@ export default function WhatWeDo() {
 
     return (
         <div data-theme="plum" className="bg-black text-mist">
-            <Head>
-                <title>What We Do — Automate Your Business to Scale | AsuraTECH Solutions</title>
-                <meta
-                    name="description"
-                    content="We build automation and software around how your team actually works: tailored CRM & AI, turnkey HRIS/Gym/Clinic systems, proprietary platforms, and custom ERP engineering."
-                />
-            </Head>
 
             {/* ============================================================
                 SECTION 1: HERO (Black band) + STICKY CHIP ROW

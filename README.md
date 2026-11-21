@@ -7,6 +7,21 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+
+## Search visibility and link previews
+
+The canonical public URL is configured with `SEO_SITE_URL` (defaults to `https://asuratechsolutions.com`). Keep it in sync with `APP_URL` in production. Public page titles, descriptions, canonical URLs and indexability are maintained in `config/seo.php`; update `public/sitemap.xml` and `public/llms.txt` when the public page set or factual company information changes.
+
+The public pages are server-rendered with Inertia SSR so crawlers and social preview bots receive the actual page content and metadata in the initial HTML. The branded 1200×630 share image is `public/images/asuratech-social.png`.
+
+Production deployment:
+
+1. Set `SEO_SITE_URL=https://asuratechsolutions.com` and `INERTIA_SSR_ENABLED=true` in the production environment.
+2. Run `npm run build`; this builds the browser assets and the Inertia SSR bundle at `bootstrap/ssr/ssr.js`.
+3. Keep `php artisan inertia:start-ssr` running under the process manager on the Laravel host, reachable at `INERTIA_SSR_URL` (default `http://127.0.0.1:13714`). Restart it after deployments that change the SSR bundle.
+4. Verify the raw HTML for `/`, `/products/timesync`, and `/solutions/automation-ai` contains page-specific headings, a description, canonical URL, Open Graph image and `twitter:card=summary_large_image`. Submit `https://asuratechsolutions.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Use the relevant social platform's link debugger to refresh cached previews.
+
+If the hosting environment cannot run a persistent Node.js SSR process, set `INERTIA_SSR_ENABLED=false`. The initial HTML will still include SEO metadata and a crawlable directory of public pages, but full page content will not be server-rendered; move to an SSR-capable host to ensure crawlers can index every page's actual content. Search ranking and snippets remain controlled by search engines, and social platforms may cache old previews.
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

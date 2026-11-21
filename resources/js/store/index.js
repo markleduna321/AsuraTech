@@ -20,22 +20,28 @@ export const api = createApi({
 
 export const { useGetUserQuery } = api;
 
-const store = configureStore({
-	reducer: {
-		[api.reducerPath]: api.reducer,
-		[chatApi.reducerPath]: chatApi.reducer,
-		[leadApi.reducerPath]: leadApi.reducer,
-		[certificateApi.reducerPath]: certificateApi.reducer,
-	},
-	middleware: (getDefaultMiddleware) =>
-		getDefaultMiddleware()
-			.concat(api.middleware)
-			.concat(chatApi.middleware)
-			.concat(leadApi.middleware)
-			.concat(certificateApi.middleware),
-});
+export function createAppStore() {
+	return configureStore({
+		reducer: {
+			[api.reducerPath]: api.reducer,
+			[chatApi.reducerPath]: chatApi.reducer,
+			[leadApi.reducerPath]: leadApi.reducer,
+			[certificateApi.reducerPath]: certificateApi.reducer,
+		},
+		middleware: (getDefaultMiddleware) =>
+			getDefaultMiddleware()
+				.concat(api.middleware)
+				.concat(chatApi.middleware)
+				.concat(leadApi.middleware)
+				.concat(certificateApi.middleware),
+	});
+}
 
-setupListeners(store.dispatch);
+const store = createAppStore();
+
+if (typeof window !== 'undefined') {
+	setupListeners(store.dispatch);
+}
 
 export default store;
 

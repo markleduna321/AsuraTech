@@ -1,0 +1,34 @@
+# asuraTECH Solutions
+
+> asuraTECH Solutions is a software and automation company based in the Philippines. It designs, engineers and automates the systems growing businesses run on: custom software and ERP, CRM and practical AI workflows, mobile apps, legacy modernization, IT consultancy, and ready-to-use HRIS & payroll, gym and clinic management platforms.
+
+Key facts:
+
+- Website: https://asuratechsolutions.com
+- Contact: cv@asuratechsolutions.com · +63 995 982 2419
+- Positioning: replace duct-taped tools with one connected backbone, delivered by one partner from audit to hosting.
+- Free 15-minute Systems Audit available from the homepage.
+
+## Services
+
+- [What We Do](https://asuratechsolutions.com/what-we-do): Overview of tailored CRM & AI, turnkey HRIS/Gym/Clinic systems, proprietary platforms and custom ERP engineering.
+- [Automation & AI](https://asuratechsolutions.com/solutions/automation-ai): CRM and sales pipelines, practical AI integrations, and custom tool syncing.
+- [Custom Engineering](https://asuratechsolutions.com/solutions/custom-engineering): Custom ERP and operational systems, lightweight CRM architecture, and full-stack web apps.
+- [Apps, Modernization & IT](https://asuratechsolutions.com/solutions/apps-modernization-it): Mobile and cross-platform apps, legacy modernization, and IT consultancy with secure network architecture.
+
+## Products
+
+- [TimeSync](https://asuratechsolutions.com/products/timesync): Online time-keeping and payroll for work-from-home teams; attendance flows straight into payroll with BIR-compliant deductions.
+- [GymAsura](https://asuratechsolutions.com/products/gymasura): All-in-one gym management with recurring memberships, class booking with live capacity, and check-in tracking.
+- [Demo Portal](https://asuratechsolutions.com/demos): Live demos of the HRIS & payroll, gym and clinic systems, available without a sales call.
+
+## Company
+
+- [About](https://asuratechsolutions.com/about): Who we are and how we work.
+- [Homepage](https://asuratechsolutions.com/): Platform overview, custom engineering and Systems Audit booking.
+
+## Optional
+
+- [Privacy Policy](https://asuratechsolutions.com/privacy)
+- [Terms of Use](https://asuratechsolutions.com/terms)
+- [Sitemap](https://asuratechsolutions.com/sitemap.xml)

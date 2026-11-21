@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import LandingLayout from '@/components/layout/LandingLayout';
 import DarkPageShell, { DocSection } from '@/components/layout/DarkPageShell';
 import { CONTACT } from '@/features/site/siteConfig';
@@ -10,7 +9,6 @@ export default function PrivacyPolicy() {
 
     return (
         <>
-            <Head title="Privacy Policy — AsuraTECH Solutions" />
             <DarkPageShell
                 eyebrow="Legal"
                 title="Privacy Policy"

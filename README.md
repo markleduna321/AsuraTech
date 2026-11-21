@@ -12,16 +12,16 @@
 
 The canonical public URL is configured with `SEO_SITE_URL` (defaults to `https://asuratechsolutions.com`). Keep it in sync with `APP_URL` in production. Public page titles, descriptions, canonical URLs and indexability are maintained in `config/seo.php`; update `public/sitemap.xml` and `public/llms.txt` when the public page set or factual company information changes.
 
-The public pages are server-rendered with Inertia SSR so crawlers and social preview bots receive the actual page content and metadata in the initial HTML. The branded 1200×630 share image is `public/images/asuratech-social.png`.
+The public pages are prerendered so crawlers and social preview bots receive the actual page content and metadata in the initial HTML. The branded 1200×630 share image is `public/images/asuratech-social.png`.
 
-Production deployment:
+The production host (Hostinger shared hosting) has no Node.js, so no SSR server runs there. Instead, the snapshots are rendered on a development machine and PHP serves them:
 
-1. Set `SEO_SITE_URL=https://asuratechsolutions.com` and `INERTIA_SSR_ENABLED=true` in the production environment.
-2. Run `npm run build`; this builds the browser assets and the Inertia SSR bundle at `bootstrap/ssr/ssr.js`.
-3. Keep `php artisan inertia:start-ssr` running under the process manager on the Laravel host, reachable at `INERTIA_SSR_URL` (default `http://127.0.0.1:13714`). Restart it after deployments that change the SSR bundle.
-4. Verify the raw HTML for `/`, `/products/timesync`, and `/solutions/automation-ai` contains page-specific headings, a description, canonical URL, Open Graph image and `twitter:card=summary_large_image`. Submit `https://asuratechsolutions.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Use the relevant social platform's link debugger to refresh cached previews.
+1. Locally, run `npm run build`. It builds the browser assets (`public/build`) and the SSR bundle (`bootstrap/ssr`, local only), then runs `php artisan seo:prerender`. That command starts the SSR bundle temporarily, renders every page in `config/seo.php` as a guest, writes `resources/prerender/*.json` and stops Node.
+2. Commit and deploy `public/build` and `resources/prerender` together. Snapshots are tied to the exact asset build, page props and calendar year, because the footer shows the year. If they don't match, for example after a rebuild without prerendering, after 1 January, or for a signed-in visitor, the page falls back to the metadata and crawlable page directory. Run `npm run prerender` after changing public page content without rebuilding, and once at the start of each year. Don't set `ASSET_URL` in production, because it changes the asset version and invalidates every snapshot. Don't upload a locally cached config (`bootstrap/cache/config.php`).
+3. In production, set `SEO_SITE_URL=https://asuratechsolutions.com` and `INERTIA_SSR_ENABLED=false`. You don't need to run `php artisan inertia:start-ssr`.
+4. Verify that the raw HTML for `/`, `/products/timesync`, and `/solutions/automation-ai` contains page-specific headings and no `data-seo-fallback`, plus a description, canonical URL, Open Graph image and `twitter:card=summary_large_image`. Submit `https://asuratechsolutions.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Use the relevant social platform's link debugger to refresh cached previews.
 
-If the hosting environment cannot run a persistent Node.js SSR process, set `INERTIA_SSR_ENABLED=false`. The initial HTML will still include SEO metadata and a crawlable directory of public pages, but full page content will not be server-rendered; move to an SSR-capable host to ensure crawlers can index every page's actual content. Search ranking and snippets remain controlled by search engines, and social platforms may cache old previews.
+On a host that can run Node, you can instead keep `php artisan inertia:start-ssr` running with `INERTIA_SSR_ENABLED=true`; it renders pages that have no current snapshot. Search ranking and snippets remain controlled by search engines, and social platforms may cache old previews.
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

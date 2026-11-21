@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -41,6 +42,46 @@ class PublicPagesTest extends TestCase
             $this->assertSame(1, preg_match_all('/<title(?:\s|>)/', $html));
             $this->assertSame(1, preg_match_all('/name="description"/', $html));
             $this->assertSame(1, preg_match_all('/property="og:image"/', $html));
+        }
+    }
+
+    public function test_committed_prerendered_snapshots_serve_full_html_without_a_node_ssr_server(): void
+    {
+        $this->app['config']->set('inertia.ssr.enabled', false);
+
+        foreach (config('seo.pages') as $path => $seo) {
+            $html = $this->get($path.'?utm_source=test')->assertOk()->getContent();
+
+            $this->assertStringNotContainsString('data-seo-fallback', $html, "Snapshot for {$path} is missing or stale; run `php artisan seo:prerender`.");
+            $this->assertMatchesRegularExpression('/<h1[\s>]/', $html, $path);
+            $this->assertStringContainsString(e(json_encode($path.'?utm_source=test')), $html, $path);
+            $this->assertSame(1, preg_match_all('/data-page=/', $html));
+        }
+    }
+
+    public function test_stale_or_missing_snapshots_fall_back_to_the_crawlable_metadata_page(): void
+    {
+        $directory = storage_path('framework/testing/prerender');
+        File::deleteDirectory($directory);
+        File::ensureDirectoryExists($directory);
+        File::put($directory.'/about.json', json_encode([
+            'fingerprint' => 'outdated',
+            'head' => '<title>Stale</title>',
+            'body' => '<div id="app" data-page="{}"><h1>Stale</h1></div>',
+        ]));
+
+        $this->app['config']->set('inertia.ssr.enabled', false);
+        $this->app['config']->set('seo.prerender.path', $directory);
+
+        try {
+            foreach (['/about', '/terms'] as $path) {
+                $this->get($path)
+                    ->assertOk()
+                    ->assertSee('data-seo-fallback', false)
+                    ->assertDontSee('Stale');
+            }
+        } finally {
+            File::deleteDirectory($directory);
         }
     }
 

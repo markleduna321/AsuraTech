@@ -85,4 +85,24 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Static prerendering
+    |--------------------------------------------------------------------------
+    |
+    | Snapshots of the public pages are generated locally with
+    | `php artisan seo:prerender` (part of `npm run build`) and committed, so
+    | PHP-only hosting can serve fully rendered HTML without a Node process.
+    | A snapshot is only used when the page props, asset build and year match
+    | the ones it was rendered from; otherwise the crawlable fallback is served.
+    |
+    */
+
+    'prerender' => [
+        'enabled' => (bool) env('SEO_PRERENDER_ENABLED', true),
+        'path' => resource_path('prerender'),
+        // Set only by `seo:prerender` at runtime: render through the live SSR server and write snapshots.
+        'capture' => false,
+    ],
+
 ];

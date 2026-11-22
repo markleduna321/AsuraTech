@@ -8,9 +8,26 @@
             $seo = $page['props']['seo'] ?? ['indexable' => false, 'robots' => 'noindex, nofollow', 'title' => config('app.name')];
             // Server-render only public marketing pages; auth/admin pages stay client-rendered.
             $ssr = $seo['indexable'] ? app(\Inertia\Ssr\Gateway::class)->dispatch($page) : null;
+            $organization = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Organization',
+                'name' => config('seo.site_name'),
+                'url' => rtrim(config('seo.url'), '/').'/',
+                'description' => 'Philippine software and automation company building custom business systems, practical AI workflows, and industry software.',
+                'email' => 'cv@asuratechsolutions.com',
+                'telephone' => '+63 995 982 2419',
+                'areaServed' => [
+                    '@type' => 'Country',
+                    'name' => 'Philippines',
+                ],
+            ];
         @endphp
 
         <meta name="robots" content="{{ $seo['robots'] }}">
+
+        @if ($seo['indexable'])
+            <script type="application/ld+json">{!! json_encode($organization, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
+        @endif
 
         @if ($ssr)
             {!! $ssr->head !!}

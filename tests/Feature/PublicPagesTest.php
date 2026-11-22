@@ -45,6 +45,25 @@ class PublicPagesTest extends TestCase
         }
     }
 
+    public function test_indexable_pages_include_organization_json_ld_without_replacing_the_page_canonical(): void
+    {
+        $this->app['config']->set('inertia.ssr.enabled', false);
+
+        $html = $this->get('/about?utm_source=test')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match_all('/<script type="application\/ld\+json">\s*(.*?)\s*<\/script>/s', $html, $matches));
+
+        $organization = json_decode($matches[1][0], true, 512, JSON_THROW_ON_ERROR);
+
+        $this->assertSame('https://schema.org', $organization['@context']);
+        $this->assertSame('Organization', $organization['@type']);
+        $this->assertSame('asuraTECH Solutions', $organization['name']);
+        $this->assertSame('https://asuratechsolutions.com/', $organization['url']);
+        $this->assertSame('cv@asuratechsolutions.com', $organization['email']);
+        $this->assertSame('+63 995 982 2419', $organization['telephone']);
+        $this->assertSame('https://asuratechsolutions.com/about', $this->extractCanonical($html));
+    }
+
     public function test_committed_prerendered_snapshots_serve_full_html_without_a_node_ssr_server(): void
     {
         $this->app['config']->set('inertia.ssr.enabled', false);
@@ -92,7 +111,8 @@ class PublicPagesTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('name="robots" content="noindex, nofollow"', false)
-            ->assertDontSee('property="og:image"', false);
+            ->assertDontSee('property="og:image"', false)
+            ->assertDontSee('application/ld+json', false);
 
         $sitemap = file_get_contents(public_path('sitemap.xml'));
 
@@ -122,5 +142,12 @@ class PublicPagesTest extends TestCase
         $this->assertSame("\x89PNG\r\n\x1a\n", substr($image, 0, 8));
         $this->assertSame(1200, unpack('N', substr($image, 16, 4))[1]);
         $this->assertSame(630, unpack('N', substr($image, 20, 4))[1]);
+    }
+
+    private function extractCanonical(string $html): ?string
+    {
+        preg_match('/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/', $html, $matches);
+
+        return $matches[1] ?? null;
     }
 }

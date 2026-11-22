@@ -13,7 +13,7 @@ class UserController extends Controller
     {
         $user = $request->user();
 
-        return response()->json((new UserResource($user))->toArray($request), 200);
+        return (new UserResource($user))->response();
     }
 
     public function update(ProfileUpdateRequest $request)
@@ -22,8 +22,14 @@ class UserController extends Controller
 
         $this->authorize('update', $user);
 
-        $user->update($request->validated());
+        $user->fill($request->validated());
 
-        return response()->json((new UserResource($user))->toArray($request), 200);
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        return (new UserResource($user))->response();
     }
 }

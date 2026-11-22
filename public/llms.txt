@@ -1,33 +1,37 @@
 # asuraTECH Solutions
 
-> asuraTECH Solutions is a software and automation company based in the Philippines. It designs, engineers and automates the systems growing businesses run on: custom software and ERP, CRM and practical AI workflows, mobile apps, legacy modernization, IT consultancy, and ready-to-use HRIS & payroll, gym and clinic management platforms.
+> Philippine software and automation company building custom business systems, practical AI workflows, and industry software for growing teams.
 
 Key facts:
 
 - Website: https://asuratechsolutions.com
 - Contact: cv@asuratechsolutions.com · +63 995 982 2419
-- Positioning: replace duct-taped tools with one connected backbone, delivered by one partner from audit to hosting.
+- Location served: Philippines
+- Focus: connect business software and workflows through one engineering and automation partner.
 - Free 15-minute Systems Audit available from the homepage.
 
 ## Services
 
-- [What We Do](https://asuratechsolutions.com/what-we-do): Overview of tailored CRM & AI, turnkey HRIS/Gym/Clinic systems, proprietary platforms and custom ERP engineering.
+- [What We Do](https://asuratechsolutions.com/what-we-do): Tailored CRM and AI, HRIS, gym and clinic systems, proprietary platforms, and custom engineering.
 - [Automation & AI](https://asuratechsolutions.com/solutions/automation-ai): CRM and sales pipelines, practical AI integrations, and custom tool syncing.
-- [Custom Engineering](https://asuratechsolutions.com/solutions/custom-engineering): Custom ERP and operational systems, lightweight CRM architecture, and full-stack web apps.
-- [Apps, Modernization & IT](https://asuratechsolutions.com/solutions/apps-modernization-it): Mobile and cross-platform apps, legacy modernization, and IT consultancy with secure network architecture.
+- [Custom Engineering](https://asuratechsolutions.com/solutions/custom-engineering): Custom ERP and operational systems, CRM architecture, and full-stack web apps.
+- [Apps, Modernization & IT](https://asuratechsolutions.com/solutions/apps-modernization-it): Mobile and cross-platform apps, legacy modernization, and IT consultancy.
 
-## Products
+## Platforms and Business Systems
 
-- [TimeSync](https://asuratechsolutions.com/products/timesync): Online time-keeping and payroll for work-from-home teams; attendance flows straight into payroll with BIR-compliant deductions.
-- [GymAsura](https://asuratechsolutions.com/products/gymasura): All-in-one gym management with recurring memberships, class booking with live capacity, and check-in tracking.
-- [Demo Portal](https://asuratechsolutions.com/demos): Live demos of the HRIS & payroll, gym and clinic systems, available without a sales call.
+- [Diskobre](https://diskobre.com/): B2B lead generation that finds high-intent businesses and feeds them into a sales pipeline.
+- [Caleho](https://www.caleho.cloud/): Web and app hosting with automated deployment.
+- [TimeSync](https://asuratechsolutions.com/products/timesync): Timekeeping, shift scheduling, attendance, and payroll tools, including BIR-ready payroll reports and tax computations.
+- [GymAsura](https://asuratechsolutions.com/products/gymasura): Gym operations with membership renewals, class booking with live capacity, and member check-in tracking.
+- Clinic System: Clinic demos include online patient booking, appointment reminders, live queues, and records. See the [Demo Portal](https://asuratechsolutions.com/demos).
 
 ## Company
 
 - [About](https://asuratechsolutions.com/about): Who we are and how we work.
-- [Homepage](https://asuratechsolutions.com/): Platform overview, custom engineering and Systems Audit booking.
+- [Homepage](https://asuratechsolutions.com/): Company overview and free Systems Audit booking.
+- [Demo Portal](https://asuratechsolutions.com/demos): Live demos of the HRIS/payroll, gym, and clinic systems.
 
-## Optional
+## Policies
 
 - [Privacy Policy](https://asuratechsolutions.com/privacy)
 - [Terms of Use](https://asuratechsolutions.com/terms)

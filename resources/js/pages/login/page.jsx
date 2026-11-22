@@ -1,206 +1,149 @@
-import React from 'react';
-import { Head, useForm, Link } from '@inertiajs/react';
-import { motion } from 'framer-motion';
-import { Zap, Mail, Lock, ArrowRight, AlertCircle } from 'lucide-react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowRight, Zap } from 'lucide-react';
+import GuestLayout from '@/components/layout/GuestLayout';
+import InputError from '@/components/InputError';
+import InputLabel from '@/components/InputLabel';
+import PrimaryButton from '@/components/PrimaryButton';
+import TextInput from '@/components/TextInput';
 
-const fadeUp = {
-	hidden: { opacity: 0, y: 24 },
-	visible: {
-		opacity: 1, y: 0,
-		transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
-	}
-};
+function LoginPage({ status, canResetPassword }) {
+    const { data, setData, post, processing, errors, reset } = useForm({
+        email: '',
+        password: '',
+        remember: false,
+    });
 
-const staggerContainer = {
-	hidden: {},
-	visible: {
-		transition: { staggerChildren: 0.1, delayChildren: 0.1 }
-	}
-};
+    const submit = (event) => {
+        event.preventDefault();
+        post(route('login'), {
+            onFinish: () => reset('password'),
+        });
+    };
 
-export default function LoginPage({ status, canResetPassword }) {
-	const { data, setData, post, processing, errors, reset } = useForm({
-		email: '',
-		password: '',
-		remember: false,
-	});
+    return (
+        <>
+            <Head title="Log in | AsuraTECH" />
 
-	const submit = (e) => {
-		e.preventDefault();
-		post(route('login'), {
-			onFinish: () => reset('password'),
-		});
-	};
+            <main className="space-y-6 text-mauve-900 sm:space-y-7 md:space-y-7 lg:space-y-8">
+                <header className="text-center">
+                    <Link href="/" className="mb-6 inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum-700 focus-visible:ring-offset-2">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum-900 text-mist">
+                            <Zap className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-2xl font-extrabold tracking-tight text-plum-900">
+                            Asura<span className="text-magenta-600">TECH</span>
+                        </span>
+                    </Link>
+                    <h1 className="text-3xl font-bold tracking-tight text-plum-950">Welcome back</h1>
+                    <p className="mt-2 text-sm text-mauve-700">Sign in to your account to continue.</p>
+                </header>
 
-	return (
-		<>
-			<Head title="Log in | AsuraTECH" />
+                {status && (
+                    <p role="status" aria-live="polite" className="rounded-xl border border-plum-200 bg-plum-50 p-4 text-sm font-medium text-plum-900">
+                        {status}
+                    </p>
+                )}
 
-			<div className="min-h-screen bg-[#080C14] flex items-center justify-center relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
-				{/* Ambient background orbs */}
-				<div className="pointer-events-none fixed inset-0 overflow-hidden">
-					<div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[120px]" />
-					<div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-violet-600/10 blur-[120px]" />
-					<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-indigo-600/5 blur-[150px]" />
-				</div>
+                <form onSubmit={submit} className="space-y-5 sm:space-y-6 md:space-y-6 lg:space-y-7">
+                    <div className="space-y-2">
+                        <InputLabel htmlFor="email" value="Email address" />
+                        <TextInput
+                            id="email"
+                            type="email"
+                            name="email"
+                            value={data.email}
+                            autoComplete="username"
+                            required
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'email-error' : undefined}
+                            onChange={(event) => setData('email', event.target.value)}
+                            placeholder="you@example.com"
+                            className="border-mauve-300 text-mauve-950 placeholder:text-mauve-500 focus:!border-plum-700 focus:!ring-plum-700"
+                        />
+                        {errors.email && (
+                            <div id="email-error">
+                                <InputError message={errors.email} />
+                            </div>
+                        )}
+                    </div>
 
-				<motion.div
-					variants={staggerContainer}
-					initial="hidden"
-					animate="visible"
-					className="relative z-10 w-full max-w-md space-y-8"
-				>
-					{/* Logo and Header */}
-					<motion.div variants={fadeUp} className="text-center">
-						<Link href="/" className="inline-flex items-center gap-2 mb-6 group">
-							<span className="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 shadow-[0_0_20px_rgba(79,70,229,0.3)] group-hover:shadow-[0_0_30px_rgba(79,70,229,0.5)] transition-all duration-300">
-								<Zap className="w-5 h-5 text-white" />
-							</span>
-							<span className="text-2xl font-extrabold tracking-tight text-white">
-								Asura<span className="text-indigo-400">TECH</span>
-							</span>
-						</Link>
-						<h2 className="text-3xl font-bold tracking-tight text-white">
-							Welcome back
-						</h2>
-						<p className="mt-2 text-sm text-slate-400">
-							Sign in to your account to continue
-						</p>
-					</motion.div>
+                    <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-3">
+                            <InputLabel htmlFor="password" value="Password" />
+                            {canResetPassword && (
+                                <Link
+                                    href={route('password.request')}
+                                    className="rounded text-sm font-medium text-plum-800 underline-offset-4 hover:text-plum-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum-700 focus-visible:ring-offset-2"
+                                >
+                                    Forgot password?
+                                </Link>
+                            )}
+                        </div>
+                        <TextInput
+                            id="password"
+                            type="password"
+                            name="password"
+                            value={data.password}
+                            autoComplete="current-password"
+                            required
+                            aria-invalid={Boolean(errors.password)}
+                            aria-describedby={errors.password ? 'password-error' : undefined}
+                            onChange={(event) => setData('password', event.target.value)}
+                            placeholder="Enter your password"
+                            className="border-mauve-300 text-mauve-950 placeholder:text-mauve-500 focus:!border-plum-700 focus:!ring-plum-700"
+                        />
+                        {errors.password && (
+                            <div id="password-error">
+                                <InputError message={errors.password} />
+                            </div>
+                        )}
+                    </div>
 
-					{status && (
-						<motion.div variants={fadeUp} className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-sm font-medium text-emerald-400">
-							{status}
-						</motion.div>
-					)}
+                    <label className="flex items-center gap-2 text-sm text-mauve-800">
+                        <input
+                            id="remember"
+                            name="remember"
+                            type="checkbox"
+                            checked={data.remember}
+                            onChange={(event) => setData('remember', event.target.checked)}
+                            className="h-4 w-4 rounded border-mauve-400 accent-plum-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum-700 focus-visible:ring-offset-2"
+                        />
+                        Remember me
+                    </label>
 
-					{/* Login Form */}
-					<motion.div
-						variants={fadeUp}
-						className="bg-[#111827]/80 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-8 shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
-					>
-						<form onSubmit={submit} className="space-y-6">
-							<div className="space-y-4">
-								{/* Email Input */}
-								<div className="space-y-2">
-									<label
-										htmlFor="email"
-										className="block text-sm font-medium text-slate-300"
-									>
-										Email address
-									</label>
-									<div className="relative">
-										<div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-											<Mail className="h-5 w-5 text-slate-500" />
-										</div>
-										<input
-											id="email"
-											type="email"
-											name="email"
-											value={data.email}
-											className={`block w-full pl-11 pr-4 py-3 bg-white/[0.03] border rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:bg-white/[0.06] transition-all duration-200 ${
-												errors.email
-													? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20'
-													: 'border-white/[0.08] focus:border-indigo-500/50 focus:ring-indigo-500/20'
-											}`}
-											autoComplete="username"
-											onChange={(e) => setData('email', e.target.value)}
-											placeholder="you@example.com"
-										/>
-									</div>
-									{errors.email && (
-										<p className="text-sm text-red-400 flex items-center gap-1.5 mt-1.5">
-											<AlertCircle className="w-4 h-4" />
-											{errors.email}
-										</p>
-									)}
-								</div>
+                    <PrimaryButton
+                        type="submit"
+                        disabled={processing}
+                        className="w-full rounded-xl !bg-plum-900 px-4 py-3 text-sm font-semibold text-mist hover:!bg-plum-800 focus-visible:!ring-plum-700"
+                    >
+                        {processing ? (
+                            <>
+                                <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" aria-hidden="true" />
+                                Signing in...
+                            </>
+                        ) : (
+                            <>
+                                Sign in
+                                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                            </>
+                        )}
+                    </PrimaryButton>
+                </form>
 
-								{/* Password Input */}
-								<div className="space-y-2">
-									<div className="flex items-center justify-between">
-										<label
-											htmlFor="password"
-											className="block text-sm font-medium text-slate-300"
-										>
-											Password
-										</label>
-										{canResetPassword && (
-											<Link
-												href={route('password.request')}
-												className="text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
-											>
-												Forgot password?
-											</Link>
-										)}
-									</div>
-									<div className="relative">
-										<div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-											<Lock className="h-5 w-5 text-slate-500" />
-										</div>
-										<input
-											id="password"
-											type="password"
-											name="password"
-											value={data.password}
-											className={`block w-full pl-11 pr-4 py-3 bg-white/[0.03] border rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:bg-white/[0.06] transition-all duration-200 ${
-												errors.password
-													? 'border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20'
-													: 'border-white/[0.08] focus:border-indigo-500/50 focus:ring-indigo-500/20'
-											}`}
-											autoComplete="current-password"
-											onChange={(e) => setData('password', e.target.value)}
-											placeholder="••••••••"
-										/>
-									</div>
-									{errors.password && (
-										<p className="text-sm text-red-400 flex items-center gap-1.5 mt-1.5">
-											<AlertCircle className="w-4 h-4" />
-											{errors.password}
-										</p>
-									)}
-								</div>
-							</div>
-
-							{/* Remember Me */}
-							<div className="flex items-center">
-								<input
-									id="remember"
-									name="remember"
-									type="checkbox"
-									checked={data.remember}
-									onChange={(e) => setData('remember', e.target.checked)}
-									className="h-4 w-4 rounded border-white/[0.1] bg-white/[0.05] text-indigo-600 focus:ring-indigo-500/30 focus:ring-offset-0 focus:ring-2 transition-colors cursor-pointer"
-								/>
-								<label htmlFor="remember" className="ml-2 block text-sm text-slate-400 cursor-pointer">
-									Remember me
-								</label>
-							</div>
-
-							{/* Submit Button */}
-							<div>
-								<button
-									type="submit"
-									disabled={processing}
-									className="group relative flex w-full justify-center items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.3)] hover:bg-indigo-500 hover:shadow-[0_0_30px_rgba(79,70,229,0.5)] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-[#080C14] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-								>
-									{processing ? (
-										<svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-											<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-											<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-										</svg>
-									) : (
-										<>
-											Sign in
-											<ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-										</>
-									)}
-								</button>
-							</div>
-						</form>
-					</motion.div>
-				</motion.div>
-			</div>
-		</>
-	);
+                <p className="text-center text-sm text-mauve-700">
+                    New to AsuraTECH?{' '}
+                    <Link
+                        href={route('register')}
+                        className="rounded font-semibold text-plum-800 underline-offset-4 hover:text-plum-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum-700 focus-visible:ring-offset-2"
+                    >
+                        Create an account
+                    </Link>
+                </p>
+            </main>
+        </>
+    );
 }
+
+LoginPage.layout = (page) => <GuestLayout>{page}</GuestLayout>;
+
+export default LoginPage;

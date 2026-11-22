@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import MainLayout from '@/Layouts/MainLayout';
 import InputLabel from '@/components/InputLabel';
 import TextInput from '@/components/TextInput';
@@ -8,7 +8,12 @@ import { useGetUserQuery } from '@/store';
 import { useUpdateUserMutation } from '@/features/user/userApi';
 
 export default function Edit() {
-    const { data: userData, isLoading: loadingUser } = useGetUserQuery();
+    const {
+        data: userData,
+        isLoading: loadingUser,
+        isError: userLoadError,
+        error: userError,
+    } = useGetUserQuery();
     const [updateUser, { isLoading: updating, error: updateError, isSuccess }] = useUpdateUserMutation();
 
     const [form, setForm] = useState({ name: '', email: '' });
@@ -40,14 +45,29 @@ export default function Edit() {
 
     if (loadingUser) return <div>Loading...</div>;
 
+    if (userLoadError) {
+        return (
+            <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8" role="alert" aria-labelledby="profile-load-error-title">
+                <h2 id="profile-load-error-title" className="text-lg font-medium text-red-600">
+                    Unable to load your profile
+                </h2>
+                <p className="mt-1 text-sm text-mauve-700">
+                    {userError?.status === 'FETCH_ERROR'
+                        ? 'A network error prevented your profile from loading. Please try again later.'
+                        : 'Your profile could not be loaded. Please try again later.'}
+                </p>
+            </div>
+        );
+    }
+
     return (
-        <div className="max-w-2xl mx-auto">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
             <header>
-                <h2 className="text-lg font-medium">Profile</h2>
-                <p className="mt-1 text-sm text-gray-600">Update your account's profile information.</p>
+                <h2 className="text-lg font-medium text-plum-950">Profile</h2>
+                <p className="mt-1 text-sm text-mauve-700">Update your account's profile information.</p>
             </header>
 
-            <form onSubmit={submit} className="mt-6 space-y-6">
+            <form onSubmit={submit} className="mt-6 space-y-5 sm:mt-8 sm:space-y-6">
                 <div>
                     <InputLabel htmlFor="name" value="Name" />
                     <TextInput
@@ -55,7 +75,11 @@ export default function Edit() {
                         value={form.name}
                         onChange={(e) => setForm((s) => ({ ...s, name: e.target.value }))}
                     />
-                    <InputError message={errors.name?.[0]} />
+                    {errors.name && (
+                        <div id="profile-name-error">
+                            <InputError message={errors.name[0]} className="mt-1" />
+                        </div>
+                    )}
                 </div>
 
                 <div>
@@ -66,14 +90,18 @@ export default function Edit() {
                         value={form.email}
                         onChange={(e) => setForm((s) => ({ ...s, email: e.target.value }))}
                     />
-                    <InputError message={errors.email?.[0]} />
+                    {errors.email && (
+                        <div id="profile-email-error">
+                            <InputError message={errors.email[0]} className="mt-1" />
+                        </div>
+                    )}
                 </div>
 
                 {errors._global && <div className="text-sm text-red-600">{errors._global}</div>}
 
                 <div className="flex items-center gap-4">
                     <PrimaryButton disabled={updating}>{updating ? 'Saving...' : 'Save'}</PrimaryButton>
-                    {isSuccess && <p className="text-sm text-green-600">Saved.</p>}
+                    {isSuccess && <p className="text-sm text-plum-800">Saved.</p>}
                 </div>
             </form>
         </div>

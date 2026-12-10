@@ -4,6 +4,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { chatApi } from '@/features/chat/chatApi';
 import { leadApi } from '@/features/chat/leadApi';
 import { certificateApi } from '@/features/certificate/certificateApi';
+import { invoiceApi } from '@/features/invoice/invoiceApi';
 
 // Base RTK Query API - extend this from `features/*` later.
 export const api = createApi({
@@ -27,13 +28,15 @@ export function createAppStore() {
 			[chatApi.reducerPath]: chatApi.reducer,
 			[leadApi.reducerPath]: leadApi.reducer,
 			[certificateApi.reducerPath]: certificateApi.reducer,
+			[invoiceApi.reducerPath]: invoiceApi.reducer,
 		},
 		middleware: (getDefaultMiddleware) =>
 			getDefaultMiddleware()
 				.concat(api.middleware)
 				.concat(chatApi.middleware)
 				.concat(leadApi.middleware)
-				.concat(certificateApi.middleware),
+				.concat(certificateApi.middleware)
+				.concat(invoiceApi.middleware),
 	});
 }
 

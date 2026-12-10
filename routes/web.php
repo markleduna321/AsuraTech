@@ -83,6 +83,14 @@ Route::get('/admin/certificates', function () {
     return Inertia::render('certificates/admin/page');
 })->middleware(['auth', 'verified'])->name('certificates.admin');
 
+// Admin invoices (designated admins only)
+Route::get('/admin/invoices', function () {
+    return Inertia::render('invoices/admin/page', [
+        'paymentMethods' => config('invoices.payment_methods'),
+        'senderName' => config('invoices.sender_name'),
+    ]);
+})->middleware(['auth', 'verified', 'can:viewAny,App\Models\Invoice'])->name('invoices.admin');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

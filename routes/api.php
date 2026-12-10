@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\CertificateController;
+use App\Http\Controllers\Api\InvoiceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,4 +34,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/certificates/bulk', [CertificateController::class, 'bulkStore']);
     Route::put('/certificates/{certificate}', [CertificateController::class, 'update']);
     Route::delete('/certificates/{certificate}', [CertificateController::class, 'destroy']);
+
+    // Invoices (designated admins only — enforced by InvoicePolicy)
+    Route::middleware('verified')->group(function () {
+        Route::get('/invoices', [InvoiceController::class, 'index']);
+        Route::post('/invoices', [InvoiceController::class, 'store']);
+        Route::get('/invoices/{invoice}', [InvoiceController::class, 'show']);
+        Route::put('/invoices/{invoice}', [InvoiceController::class, 'update']);
+        Route::post('/invoices/{invoice}/send', [InvoiceController::class, 'send'])->middleware('throttle:10,1');
+    });
 });

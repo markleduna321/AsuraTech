@@ -1,0 +1,1 @@
+import{a as u,j as a,L as i}from"./app-RSUdeHq_.js";function x({href:t,...n}){const{url:c}=u(),s=t.indexOf("#");if(s===-1)return a.jsx(i,{href:t,...n});const e=t.slice(0,s),r=c.split(/[?#]/)[0];return e===""||e===r?a.jsx("a",{href:t.slice(s),...n}):a.jsx(i,{href:t,...n})}export{x as S};

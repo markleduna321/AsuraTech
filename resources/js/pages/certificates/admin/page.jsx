@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import { Plus, Upload, Award, Zap, ArrowLeft } from 'lucide-react';
+import { Plus, Upload, Award, Zap, ArrowLeft, ReceiptText } from 'lucide-react';
 import { useGetCertificatesQuery } from '@/features/certificate/certificateApi';
 import CertificateTable from './_sections/CertificateTable';
 import CertificateFormModal from './_sections/CertificateFormModal';
@@ -24,6 +24,7 @@ const fadeUp = {
  * Route: /admin/certificates
  */
 export default function CertificateAdminPage() {
+	const { auth } = usePage().props;
 	// Search & pagination
 	const [search, setSearch] = useState('');
 	const [page, setPage] = useState(1);
@@ -121,13 +122,24 @@ export default function CertificateAdminPage() {
 								Asura<span className="text-indigo-400">TECH</span>
 							</span>
 						</a>
-						<a
-							href="/dashboard"
-							className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors"
-						>
-							<ArrowLeft className="w-4 h-4" />
-							Dashboard
-						</a>
+						<div className="flex items-center gap-5">
+							{auth?.user?.is_admin && (
+								<Link
+									href="/admin/invoices"
+									className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors"
+								>
+									<ReceiptText className="w-4 h-4" />
+									Invoices
+								</Link>
+							)}
+							<a
+								href="/dashboard"
+								className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors"
+							>
+								<ArrowLeft className="w-4 h-4" />
+								Dashboard
+							</a>
+						</div>
 					</div>
 				</header>
 
